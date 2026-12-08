@@ -1,0 +1,18 @@
+# Secrets & credentials (never commit)
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*secret*
+*credentials*
+
+# Ephemeral session handoffs
+handoff.md
+
+# OS & editor clutter
+.DS_Store
+Thumbs.db
+*.swp
+.obsidian/workspace.json
+.obsidian/workspace-mobile.json
