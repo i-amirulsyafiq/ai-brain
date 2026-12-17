@@ -6,10 +6,10 @@
 High-quality, consistent 3D animation and catchy, natural Malay storytelling that Amirul is proud to show his daughter and publish under his channel brand.
 
 ## Work I Love (Inspirations + Why)
-1. **Omar & Hana** — Warm, appealing 3D character style and catchy songs kids replay.
+1. **Omar & Hana** — Warm, appealing 3D character style and catchy songs kids replay. *(2026-12-09: Locked as primary **pacing & sound reference** — calm 8–13.5 cuts/min, 4–7s median shot holds, dynamic audio range 8.7–11.1 LU, ~105–120 BPM, spoken cold-open → song → warm wrap-up.)*
 2. **Upin & Ipin** — Authentic Malaysian local culture and good values woven naturally into fun stories.
 3. **Doraemon** — Timeless problem-solution story engine (kid runs into a relatable everyday issue → lovable companion helps with creative/special tools).
-4. *(TBD — add as we discover more references)*
+4. **Bebefinn** *(added 2026-12-09)* — Locked as primary **3D visual & animation style reference** — high-key warm daylight PBR, soft matte-velvet skin & plushie fur shaders, chibi-toddler 1:2.3 proportions, dual glossy eye catchlights, creamy shallow DOF, and pastel bokeh chorus stages (keep *Omar & Hana*'s calmer cut speed, NOT Bebefinn's faster dance cuts).
 5. *(TBD — add as we discover more references)*
 
 ## Work I Hate / Strictly Ban

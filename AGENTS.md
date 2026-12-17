@@ -1,12 +1,12 @@
 # Agent Operating Rules (`brain/`)
 
-Read this file at the start of every session before doing any work.
+Read this file **on demand** when a task involves personal context, the YouTube kids channel, writing/creative direction, or cross-project decisions. Skip for unrelated pure coding/debugging/git sessions (core defaults live in `/workspace/AGENTS.md`).
 
-## 1. Required Reading
-- Before any task, read `me.md`, `voice.md`, and `facts.md`.
-- If the task involves a specific person or project, read their file in `people/` or `projects/` first.
-- Before producing writing, designs, or user-facing deliverables, read `taste.md`.
-- If a matching playbook exists in `skills/`, follow it.
+## 1. On-Demand Reading *(updated 2026-12-15; supersedes blanket "before any task" rule to save quota)*
+- ~~Before any task, read `me.md`, `voice.md`, and `facts.md`.~~ *(Superseded 2026-12-15: only load when relevant to the task.)*
+- Read `me.md`, `facts.md`, or `projects/<name>.md` when a task needs personal background, project history, or verified constraints.
+- Read `voice.md` and `taste.md` before producing channel scripts, lyrics, creative writing, or user-facing designs.
+- If the task involves a specific person or matching playbook, read `people/<name>.md` or `skills/<name>`.
 
 ## 2. Memory Hygiene
 - **Never delete anything** in `brain/`. If something becomes outdated, mark it superseded and note what changed.

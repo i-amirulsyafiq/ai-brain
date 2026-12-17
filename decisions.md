@@ -21,3 +21,11 @@
 ## 2026-12-08 — Strict Family Privacy Boundary
 - **Decision:** Use fictional character names and keep all real family identities/photos completely private.
 - **Why:** Protect family privacy while still drawing creative heart and inspiration from real life.
+
+## 2026-12-09 — Path B Local 3D Pipeline (0 Google Flow Quota)
+- **Decision:** Commit to **Path B** — local rigged 3D `.glb` characters (**Lya** & **Panda**) + modular Malaysian house 3D sets rendered locally with Blender 5.0.1 / Three.js r187 + HyperFrames + FFmpeg (0 Google Flow video credits consumed).
+- **Why:** Protects the Google AI Pro monthly Flow credit pool, enables unlimited free retries/camera tweaks, and guarantees 100% locked character & house consistency across episodes for scalable YPP monetization.
+
+## 2026-12-09 — Reference Style & Household World Lock
+- **Decision:** Combine *Omar & Hana* pacing/sound (9–13 cuts/min, 4–5s median shots, 105–120 BPM, -14 LUFS) with *Bebefinn* high-key soft-PBR 3D visuals, set inside a single recognizable modern Malaysian 2-storey Semi-D family home (`WORLD_BIBLE.md`).
+- **Why:** Gives toddlers warm spatial familiarity and gentle anti-Cocomelon pacing while allowing modular 3D rooms to be reused across every episode.
