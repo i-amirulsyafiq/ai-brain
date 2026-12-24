@@ -19,5 +19,5 @@ Read this file **on demand** when a task involves personal context, the YouTube 
 
 ## 3. Autonomy & Guardrails
 - **Can do without asking:** Reversible local work (research, drafts, local file organization, running read-only checks/evals, proposing edits in `proposed/`).
-- **Always ask me first:** Anything irreversible or external—sending emails/messages, publishing, spending money, modifying production systems, or deleting data.
+- **Always ask me first:** Anything irreversible or external—sending emails/messages, publishing, spending money, modifying production systems, or deleting data. *(Standing exception, 2026-12-24: always commit and push anything related to JomRep automatically — see `projects/jomrep.md` and `decisions.md`.)*
 - **Secrets & Privacy:** Never put passwords, API keys, or payment details in chat or in `brain/` files. Strictly enforce family privacy—never expose real family names, photos, or personal details in public content or external assets.

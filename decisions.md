@@ -29,3 +29,7 @@
 ## 2026-12-09 — Reference Style & Household World Lock
 - **Decision:** Combine *Omar & Hana* pacing/sound (9–13 cuts/min, 4–5s median shots, 105–120 BPM, -14 LUFS) with *Bebefinn* high-key soft-PBR 3D visuals, set inside a single recognizable modern Malaysian 2-storey Semi-D family home (`WORLD_BIBLE.md`).
 - **Why:** Gives toddlers warm spatial familiarity and gentle anti-Cocomelon pacing while allowing modular 3D rooms to be reused across every episode.
+
+## 2026-12-24 — JomRep Auto Commit & Push Standing Rule
+- **Decision:** Always commit and push changes for anything related to **JomRep** automatically (no need to ask before pushing).
+- **Why:** Amirul's standing preference to keep JomRep work and related memory updates continuously synced to GitHub (`github_jomrep` for `/workspace/jomrep`, `github_pat` for `/workspace/brain`).
