@@ -1,6 +1,6 @@
 ---
 name: unslop
-description: Audit and fix AI-generated UI slop using the 20-rule checklist from @gkurttech ("How to unslop your UI" Part 1 & Part 2) plus minimal floating mobile chrome patterns (floating frosted-glass top action button + bottom pill, scroll-away centered brand mark). Use when asked to unslop a UI, remove AI slop, audit a frontend against Part 1 / Part 2, polish floating top bar or mobile chrome, tighten visual polish, simplify copy and badges, standardize typography, or extract reusable UI primitives.
+description: Audit and fix AI-generated UI slop using the 20-rule checklist from @gkurttech ("How to unslop your UI" Part 1 & Part 2) plus minimal floating mobile chrome patterns (symmetric floating frosted-glass top circles + bottom pill). Use when asked to unslop a UI, remove AI slop, audit a frontend against Part 1 / Part 2, polish floating top bar or mobile chrome, tighten visual polish, simplify copy and badges, standardize typography, or extract reusable UI primitives.
 ---
 
 # Unslop UI (Part 1 + Part 2)
@@ -47,18 +47,21 @@ Keep the product's real brand identity (accent color, light/dark modes, typograp
 
 ---
 
-## Floating Mobile Chrome (Top Bar + Bottom Pill) *(added 2026-12-27)*
+## Floating Mobile Chrome (Top Bar + Bottom Pill) *(added 2026-12-27; updated 2026-12-27)*
 
-Use when replacing heavy full-width opaque `<header>` strips, `border-b` dividers, redundant wordmarks, or stacked header CTA pills on mobile-first apps (inspired by Repto + X / Threads):
+Use when replacing heavy full-width opaque `<header>` strips, `border-b` dividers, redundant wordmarks, or stacked header CTA pills on mobile-first apps (inspired by Repto):
 
-- **Single floating top action button (Repto style):** Keep one circular `w-11 h-11 rounded-full` frosted-glass action button (e.g., Settings) pinned top-right inside a `pointer-events-none absolute top-0 inset-x-0 z-30` wrapper (`max-w-md mx-auto px-4 flex justify-end`, `pointer-events-auto` on the `<button>` only). Remove secondary header pills, left badges, and redundant install/promo buttons (keep secondary flows in banners or modals).
-- **Bare centered brand mark (X / Threads style):** Render a compact `32×32` logo mark inside a borderless, transparent `<header className="h-11 mb-2.5 flex items-center justify-center shrink-0">` with explicit `width`/`height`, a subtle ring (`ring-1 ring-black/[0.06] dark:ring-white/[0.10]`), and no repeated wordmark text beside it.
-- **Shared frosted-glass tokens:** Extract one shared token module (e.g., `src/components/ui/floatingGlass.ts`) exporting `FLOATING_GLASS_SURFACE_CLASS` and `FLOATING_GLASS_PRESS_CLASS`. Reuse both constants on the top floating button and bottom `FloatingTabBar` so surface translucency, blur, hairline border, shadow, and press easing match 100% across light and dark modes with zero gradients or colored glows.
-- **Exact vertical alignment & scroll behavior:** Put the bare `h-11` brand mark at the top of the scroll container using the exact same `pt-[max(0.75rem,env(safe-area-inset-top))]` padding as the floating top-right button wrapper. At `scrollTop = 0`, both share the exact same vertical centerline; on scroll, the un-backed brand mark scrolls cleanly away while the frosted action circle floats cleanly over content.
+- **Symmetric floating top circles (left brand + right action):** Use a `pointer-events-none absolute top-0 inset-x-0 z-30 pt-[max(0.75rem,env(safe-area-inset-top))]` `<header>` with `max-w-md mx-auto px-4 flex items-center justify-between`:
+  - **Left circle (brand / scroll-to-top):** One `w-11 h-11 rounded-full` frosted-glass circle housing a circular `32×32` logo mark (`rounded-full object-cover`, explicit `width`/`height`, no repeated wordmark text beside it). Make it a button that smoothly scrolls back to top when wired.
+  - **Right circle (primary utility action):** One `w-11 h-11 rounded-full` frosted-glass action button (e.g., Settings) with `pointer-events-auto` and accessible `aria-label`. Remove secondary header pills, left badges, and redundant install/promo buttons (keep secondary flows in banners or modals).
+- ~~**Bare centered brand mark (X / Threads style):** Render a compact `32×32` logo mark inside a borderless, transparent `<header className="h-11 mb-2.5 flex items-center justify-center shrink-0">`...~~ *(Superseded 2026-12-27: centered un-backed square app icon looked awkward; symmetric top-left/top-right floating frosted circles feel balanced and cohesive with the bottom pill.)*
+- **Shared frosted-glass tokens:** Extract one shared token module (e.g., `src/components/ui/floatingGlass.ts`) exporting `FLOATING_GLASS_SURFACE_CLASS` and `FLOATING_GLASS_PRESS_CLASS`. Reuse both constants on BOTH top floating circles and the bottom `FloatingTabBar` so surface translucency, blur, hairline border, shadow, and press easing match 100% across light and dark modes with zero gradients or colored glows.
+- **Scroll clearance:** Give the scroll container inner wrapper `pt-[calc(max(0.75rem,env(safe-area-inset-top))+3.375rem)]` (`44px` circle height + `10px` gap) so content starts cleanly below both floating circles at `scrollTop = 0`, then glides underneath the frosted glass on scroll.
 - **Canvas-synced `theme-color`:** Update both static `index.html` `<meta name="theme-color">` and the dynamic theme toggle effect to match the borderless page canvas color in light and dark modes (e.g., `#F7F7FA` light / `#121316` dark) instead of the old header bar fill.
 - **Mobile QA checklist (`375–390px`):** Verify in light mode, dark mode, and scrolled state:
-  - Exact horizontal center of the brand mark (`viewportWidth / 2`) and exact vertical centerline parity with the floating action button.
-  - Zero overlap between the floating button and top-right interactive controls on every tab at `scrollTop = 0`.
+  - Exact horizontal symmetry (`left` inset of brand circle == `right` inset of action circle) and exact vertical centerline parity (`centerY`).
+  - Verify circular logo glyph is not clipped by `rounded-full` inside `w-11 h-11`.
+  - Zero overlap between EITHER floating circle and top-right/top-left interactive controls on every tab at `scrollTop = 0`.
   - Clean frosted readability over scrolling cards and zero horizontal overflow / console errors.
 
 ---
@@ -88,5 +91,6 @@ Use when replacing heavy full-width opaque `<header>` strips, `border-b` divider
 - 2026-12-25: When removing a decorative dot inside a `.map()` callback (e.g., recommended day pill), also remove its now-unused local boolean (`isRec`) so TypeScript `noUnusedLocals` stays green.
 - 2026-12-25: Before replacing `·` or `—` in copy, grep `tests/` for asserted strings (e.g., `'8 standard · 14 machines'`, `'Up Next · Day 1'`, `'Day 1 — Push'`).
 - 2026-12-25: When visually verifying CSS changes on a Vite PWA preview server, the precaching service worker may serve the old CSS bundle on a normal reload — hard-refresh or unregister the SW to confirm the new stylesheet.
-- 2026-12-27: Don't pin a bare un-backed centered logo with `position: absolute` over scrolling content — keep it inside normal scroll flow with matching safe-area top padding and `h-11` height so it scrolls cleanly away while the frosted action button floats over cards.
+- ~~2026-12-27: Don't pin a bare un-backed centered logo with `position: absolute` over scrolling content — keep it inside normal scroll flow with matching safe-area top padding and `h-11` height so it scrolls cleanly away while the frosted action button floats over cards.~~ *(Superseded 2026-12-27: prefer symmetric top-left/top-right floating frosted circles over an un-backed centered app icon.)*
+- 2026-12-27: Before cropping a brand image to `rounded-full` inside a floating circle, measure the inner glyph's max radius ratio so nothing clips; pair `w-8 h-8 rounded-full` inside a `w-11 h-11` frosted-glass ring for crisp breathing room.
 - 2026-12-27: Don't rely only on `prefers-color-scheme: dark` during visual QA when the app defaults to `'light'` — toggle dark mode inside the app (e.g., Settings) and assert `document.documentElement.classList.contains('dark')` and the updated `<meta name="theme-color">` value.
