@@ -1,13 +1,14 @@
 ---
 name: unslop
-description: Audit and fix AI-generated UI slop using the 20-rule checklist from @gkurttech ("How to unslop your UI" Part 1 & Part 2) plus minimal floating mobile chrome patterns (symmetric floating frosted-glass top circles + bottom pill). Use when asked to unslop a UI, remove AI slop, audit a frontend against Part 1 / Part 2, polish floating top bar or mobile chrome, tighten visual polish, simplify copy and badges, standardize typography, or extract reusable UI primitives.
+description: Audit and fix AI-generated UI slop using the 30-rule checklist from @gkurttech ("How to unslop your UI" Part 1, Part 2 & Part 3) plus minimal floating mobile chrome patterns (symmetric floating frosted-glass top circles + bottom pill). Use when asked to unslop a UI, remove AI slop, audit a frontend against Part 1 / Part 2 / Part 3, polish floating top bar or mobile chrome, tighten visual polish, simplify copy and badges, standardize typography, or extract reusable UI primitives.
 ---
 
-# Unslop UI (Part 1 + Part 2)
+# Unslop UI (Part 1 + Part 2 + Part 3)
 
-A reusable checklist combining all 20 rules from **`@gkurttech`'s "How to unslop your UI"**:
+A reusable checklist combining all 30 rules from **`@gkurttech`'s "How to unslop your UI"**:
 - **Part 1:** https://x.com/gkurttech/status/2136014514784989589
 - **Part 2:** https://x.com/gkurttech/status/2136422260567314558
+- **Part 3:** https://x.com/gkurttech/status/2137095387035128179
 
 Keep the product's real brand identity (accent color, light/dark modes, typography stack, localization, and `tabular-nums`). Remove template clutter and AI-generated tells without turning the app into a different generic template.
 
@@ -23,7 +24,7 @@ Keep the product's real brand identity (accent color, light/dark modes, typograp
 6. **Badges are for exceptions** — Do not show green `Ready`, `Synced`, or `Active` pills on every happy-path row. Reserve badges for exceptions or actionable states (`Busy`, `Broken`, `Sync failed`, `Pending`, `Local Only`, `Adapted`, `Recovering`).
 7. **No layout shift (CLS)** — Move transient banners/toasts out of document flow (fixed floating toast). Add explicit `width`/`height` or fixed-height wrappers on images, thumbnails, and dynamic chart inspection slots (`min-h-[...]`).
 8. **Make the full row clickable** — Make single-destination cards/rows one `<button>`/`<a>` with a chevron instead of splitting or nesting buttons. Give icon-only actions `min-w-[36px] min-h-[36px]` hit targets.
-9. **Study real apps** — Anchor primary sheet/modal CTAs in sticky bottom footers with `safe-pb`. Replace generic `Sparkles` icons on core tabs/actions with domain-accurate icons.
+9. **Study real apps** — Anchor primary sheet/modal CTAs in sticky bottom footers with `safe-pb`. Use domain-accurate icons on core tabs and actions.
 10. **Use one skeleton** — Replace scattered spinner-plus-text placeholders with a single reusable skeleton component (`row`, `media-row`, `card` variants) using `role="status"` and `motion-reduce:animate-none`.
 
 ---
@@ -44,6 +45,21 @@ Keep the product's real brand identity (accent color, light/dark modes, typograp
     - `SegmentedControl` (`role="group"`, `aria-pressed`) for small fixed option sets instead of raw `<select>` dropdowns.
     - `BottomSheet` / modal shell with uniform backdrop blur, corner radius, header/close button, Escape handler, and sticky `safe-pb` footer.
     - Keep checkboxes only for multi-item selection lists.
+
+---
+
+## Part 3 — Consistency, Restraint, Alignment (10 rules)
+
+1. **Don't draw your photos** — Never use fake inline SVG/gradient landscapes or abstract illustrations as stand-ins for real photos. Use real photography or clean honest placeholders/empty states.
+2. **Never use the sparkles icon** — Blanket ban on `Sparkles` / `✨` icons anywhere in the UI, including AI features, match banners, and quick-action buttons (`Summarize`, `Improve`, `Shorten`). Use plain action labels or literal icons.
+3. **Write dates and numbers one way** — Pick one consistent date format and one consistent number/currency/abbreviation format across the entire app (same casing, compact threshold, and decimal precision; tabular right-aligned numbers).
+4. **Use color only for meaning** — Do not color-code routine category tags, icons, or rows with decorative rainbow palettes. Keep standard items neutral monochrome and reserve color strictly for urgency, exceptions, or meaningful status.
+5. **Highlight rows on hover** — Give clickable list rows a clear full-row hover background fill, not just a subtle chevron or text tint.
+6. **One primary button** — Have at most one filled high-contrast primary CTA per screen, toolbar, card, or footer. Demote competing actions to secondary/outline or ghost buttons.
+7. **Delete AI words** — Strip LLM buzzwords and marketing filler (`Seamlessly`, `Unlock`, `effortless`, `game-changing`, `Supercharge`, `Elevate`, `cutting-edge`, `next-level`). Use direct, literal product nouns and verbs.
+8. **Use fewer borders** — Eliminate nested bordered boxes inside bordered cards and borders around every chip/row/value badge. Rely on whitespace, typography hierarchy, soft surface fills, and subtle hairlines.
+9. **Keep every page the same width** — Use one consistent container `max-w-*` and horizontal padding (`px-*`) across every tab, page, and overlay view.
+10. **Align everything exactly** — Align headings, labels, inputs, controls, and buttons on the exact same left and right vertical axes with no jagged indentation or mismatched form-field widths.
 
 ---
 
@@ -70,10 +86,13 @@ Use when replacing heavy full-width opaque `<header>` strips, `border-b` divider
 
 1. **Audit first (no edits yet).** Check existing project conventions, design tokens, and test-asserted UI strings. Run targeted scans:
    ```sh
-   rg -n "border-l-4|Sparkles|animate-pulse|animate-ping|Oops" src/
+   rg -n "border-l-4|Sparkles|✨|animate-pulse|animate-ping|Oops" src/
    rg -n "gradient|shadow-\[0_0_|tracking-wider|tracking-widest|uppercase" src/
    rg -n "<select|type=\"checkbox\"|role=\"switch\"" src/
    rg -n "overflow-x-auto|overflow-y-auto" src/
+   rg -ni "\b(seamless|seamlessly|effortless|effortlessly|supercharge|elevate|unlock|game-changing|cutting-edge|empower|revolutionize|leverage|streamline|delve|next-level|ai-powered)\b" src/
+   rg -n "max-w-" src/
+   rg -n "toLocaleDateString|toLocaleTimeString|toFixed\(" src/
    ```
    Report a concise table mapping each rule to **Already clean** or **Exact file/line findings**.
 2. **Apply changes safely.** Extract shared primitives first, update copy in translation files for every supported language, and preserve business logic and test-asserted strings.
@@ -84,6 +103,11 @@ Use when replacing heavy full-width opaque `<header>` strips, `border-b` divider
 - 0 horizontal overflow (`scrollWidth <= clientWidth`) and 0 console errors at `375–390px`.
 - Font sizes follow a tight 5-step scale with no stray `text-[8px]`/`text-[9px]`/`text-[10px]` classes.
 - No fake live dots, decorative `uppercase tracking-wider` eyebrows, nested modals, or mixed toggle/checkbox/select controls.
+- Zero `Sparkles` / `✨` icons, fake SVG photo placeholders, or AI buzzwords in UI copy.
+- Dates and compact numbers use one shared formatter and consistent casing/precision app-wide.
+- Routine tags/badges stay neutral and borderless where possible; color is reserved for real status or urgency.
+- Clickable list rows highlight the full row on hover, and each toolbar/screen/footer keeps at most one filled primary CTA.
+- All pages share the same container width and horizontal padding, with aligned left/right form and section edges.
 - Every rewritten copy string is updated in all supported languages (e.g., EN + BM).
 
 ## Mistakes to avoid
