@@ -2,7 +2,7 @@
 
 - **Goal:** Local-first bilingual (EN + natural Malaysian BM) PWA for Malaysian gyms — *"Pocket PT & Gym Equipment Map"* ("Waze for Gym Equipment").
 - **Status:** Active *(updated 2026-12-24)*
-- **Live Home URL:** `https://jomrep.pages.dev/` *(updated 2026-12-24; superseded `https://jomrep.iamirulsyafiq.workers.dev/`)*
+- **Live Home URL:** `https://jomrep.my/` *(updated 2026-12-29; served by Cloudflare Rust Worker `jomrep`; superseded `https://jomrep.pages.dev/` and `https://jomrep.iamirulsyafiq.workers.dev/`)*
 - **Key files / links:**
   - Local repo: `/workspace/jomrep`
   - Dedicated private GitHub repo: `https://github.com/i-amirulsyafiq/jomrep.git`
@@ -27,5 +27,5 @@
 - **2026-12-10:** Upgraded all 34 equipment visuals to standardized 3D Cycles studio WebP renders (`public/equipment/*.webp`) with dark + silver mix frame palette, rigged CC0 sculpted athletic mannequin, closed-fist grips, flush footplates, and red-orange target muscle highlights across 10 muscle groups.
 - **2026-12-10:** Redesigned UI away from dark/neon-lime (avoiding similarity to Repto) to Strava-inspired Light/Dark/Auto mode; verified across views with Playwright (`0` console/page errors) and pushed commit `3f4da3c`.
 - **2026-12-24:** Promoted from `proposed/2026-12-10.md` into `projects/jomrep.md` and recorded production Cloudflare Workers home URL (`https://jomrep.iamirulsyafiq.workers.dev/`).
-- **2026-12-24:** Migrated live production home URL to **`https://jomrep.pages.dev/`** (Cloudflare Pages + Pages Functions via `functions/api/[[path]].ts`, all API proxies and auth verified working).
+- **2026-12-24:** ~~Migrated live production home URL to **`https://jomrep.pages.dev/`** (Cloudflare Pages + Pages Functions via `functions/api/[[path]].ts`, all API proxies and auth verified working).~~ *(Superseded 2026-12-29: `jomrep.my` is served by Cloudflare Rust Worker `jomrep`, and `jomrep.pages.dev` was retired.)*
 - **2026-12-29:** Merged Rust port PR #1 (`fc019e5`) into `main`; upgraded `rust-deploy.yml` to `cloudflare/wrangler-action@v4` and worker entrypoints to `build/index.js` (`d684d9e`); granted `Actions: Read and write` on `github_jomrep`; dispatched and succeeded `Deploy Rust Workers` staging run `#3` (`jomrep-rs` & `jomrep-push-rs`); enabled Rust CI on `main` for Rust/WASM/workflow paths (`e83dc96`); synced `/workspace/jomrep` to `main` and removed the merged `/workspace/jomrep-rust-port` worktree.

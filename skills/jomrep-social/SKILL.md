@@ -8,7 +8,7 @@ description: Plan, write, and render bilingual (EN + natural Malaysian BM) socia
 Use this skill for all **JomRep** marketing, content planning, copywriting, and carousel/video asset generation.
 
 ## 1. Product Truth (Verify Before Claiming)
-- **URL:** `https://jomrep.pages.dev/` (free PWA — Safari/Chrome → "Add to Home Screen", no App Store needed)
+- **URL:** `https://jomrep.my/` (free PWA — Safari/Chrome → "Add to Home Screen", no App Store needed)
 - **Positioning:** *"Pocket PT & Gym Equipment Map"* — **"Waze for Gym Equipment"**
 - **Real Features Only:**
   - **My Gym Map** — multi-gym map, muscle filter, live status (`Ready / Busy / Broken`)
@@ -70,7 +70,7 @@ Rotate styles — never repeat the same opener back-to-back:
 
 ## 6. CTA & Hashtag Sets
 **CTAs (rotate naturally):**
-- "Free PWA — buka `jomrep.pages.dev`, tap Add to Home Screen."
+- "Free PWA — buka `jomrep.my`, tap Add to Home Screen."
 - "Komen nama gym kau kat Malaysia — kita map sama-sama!"
 - "Save post ni untuk next leg/push day bila gym sesak."
 
